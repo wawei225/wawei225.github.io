@@ -532,6 +532,15 @@ footer p {
     font-size: clamp(0.8rem, 2vw, 1.2rem);
 }
 
+footer .privacy-note {
+    margin-top: 0.6rem;
+    font-size: 0.8rem;
+}
+
+footer .privacy-note a {
+    color: inherit;
+}
+
 footer p::before {
     font-size: clamp(0.8rem, 2vw, 1.2rem);
     margin-right: 0.5rem;

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy - Jerry Huang</title>
+    <link rel="stylesheet" href="styles/css/styles.css">
+    <style>
+        .privacy { max-width: 720px; margin: 0 auto; padding: 120px 24px 60px; line-height: 1.7; }
+        .privacy h1 { font-weight: 500; color: #333; }
+        .privacy h2 { font-size: 1.2rem; font-weight: 600; margin-top: 2rem; }
+        .privacy li { margin-bottom: 0.4rem; }
+        .privacy a { color: #0c6b37; }
+        .choice { border: 1px solid #1F4529; border-radius: 8px; padding: 16px 20px; margin: 24px 0; }
+        .choice p { margin: 0 0 12px; }
+        .choice button { padding: 10px 20px; font: inherit; border: 1px solid #1F4529; border-radius: 4px; background: #1F4529; color: #FBF6E9; cursor: pointer; }
+        .choice code { word-break: break-all; }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo">
+            <a href="index.html" class="logo-link">
+                <img src="styles/images/export.jpeg" alt="Logo Image" class="logo-img">
+                Jerry Huang
+            </a>
+        </div>
+    </header>
+
+    <main class="privacy">
+        <h1>Privacy</h1>
+        <p>This is my personal portfolio. I built my own visit tracking to learn which projects people find useful and whether my job applications lead to visits. I do not sell this data or use it for advertising.</p>
+
+        <div class="choice">
+            <p id="status" role="status">Tracking choices need JavaScript.</p>
+            <button id="toggle" type="button" hidden></button>
+        </div>
+
+        <h2>What is recorded</h2>
+        <ul>
+            <li>Pages and sections you view, roughly how long a page is open, and which buttons and links you click.</li>
+            <li>How you arrived: the website that linked here, and any code in the link. Links I share, for example in a resume, can carry a code that tells me where I shared them.</li>
+            <li>Device type, operating system, browser, screen size, language and time zone.</li>
+            <li>Approximate location (country, region and city), worked out from your IP address.</li>
+            <li>A random visitor number, kept in your browser, so that I can see that several visits came from the same browser. It does not contain your name.</li>
+        </ul>
+        <p>I do not record your name, your email address, or the numbers you type into the sample size calculator.</p>
+
+        <h2>IP addresses</h2>
+        <p>Your IP address is stored separately for up to 90 days to detect bots and abuse and to work out the network operator. It is then deleted and is not part of my backups.</p>
+
+        <h2>Visitors from the EU, the EEA and the UK</h2>
+        <p>If you appear to be in one of these places, or your country is unknown, visits are only counted. No visitor number is created, nothing is stored in your browser, and your city and IP address are not saved.</p>
+
+        <h2>Where the data is kept, and for how long</h2>
+        <p>The data is processed by Vercel and stored by Neon in the United States. Encrypted backups are made with GitHub and kept in Google Drive. Visit records have no fixed end date, because I use them to study long term trends.</p>
+        <p>GitHub hosts this website and keeps its own technical logs. Some pages also load content from Tableau, FusionCharts, Google and Cloudflare, which receive your IP address when that content loads.</p>
+
+        <h2>Your choices</h2>
+        <ul>
+            <li><strong>Opt out:</strong> use the button above. It removes the visitor number from this browser and stops all tracking here. It applies to this browser only.</li>
+            <li><strong>Delete your records:</strong> email me the visitor number shown above, before you opt out, and I will delete its records and remove them from the backups.</li>
+            <li><strong>Questions:</strong> <a href="mailto:hw.huang0225@gmail.com">hw.huang0225@gmail.com</a></li>
+        </ul>
+
+        <p>Last updated: December 23, 2026</p>
+        <p><a href="index.html">Back to the home page</a></p>
+    </main>
+
+    <footer id="footer">
+        <p>Copyright &#169; 2025 Jerry Huang. All Rights Reserved.</p>
+    </footer>
+
+    <!-- No data-page on this page, so it is not tracked. The script only provides the choice above. -->
+    <script src="styles/java/tracker.js" data-endpoint="https://portfolio-tracking-beryl.vercel.app"></script>
+    <script>
+        (() => {
+            const status = document.getElementById('status');
+            const button = document.getElementById('toggle');
+            const show = () => {
+                const out = window.JHTrack.isOptedOut();
+                const id = window.JHTrack.visitorId();
+                status.textContent = out ? 'You have opted out. This browser is not tracked.' : 'Visits from this browser are recorded.';
+                if (!out && id) {
+                    const code = document.createElement('code');
+                    code.textContent = id;
+                    status.append(' Your visitor number is ', code, '.');
+                }
+                button.textContent = out ? 'Allow tracking again' : 'Opt out';
+                button.hidden = false;
+            };
+            button.addEventListener('click', () => {
+                if (window.JHTrack.isOptedOut()) window.JHTrack.optIn();
+                else if (!window.JHTrack.optOut()) {
+                    status.textContent = 'Your browser blocks storage, so the choice cannot be saved. No visitor number is kept here either.';
+                    return;
+                }
+                show();
+            });
+            show();
+        })();
+    </script>
+</body>
+</html>

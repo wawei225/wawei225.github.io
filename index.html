@@ -12,11 +12,11 @@
 
 </head>
 
-<body>
+<body data-page="home">
 	<!-- Header -->
-	<header class="main-header">
+	<header class="main-header" data-section="nav">
 		<div class="logo">
-			<a href="index.html" class="logo-link">
+			<a href="index.html" class="logo-link" data-item="home" data-item-type="link">
 				<img src="styles/images/export.jpeg" alt="Logo Image" class="logo-img">
 				Jerry Huang
 			</a>
@@ -26,22 +26,22 @@
 		</button>
 		<nav class="nav-links">
 			<ul>
-				<li><a href="#projects">Projects</a></li>
-				<li><a href="sub_pages/photography.html">Photography</a></li>
+				<li><a href="#projects" data-item="projects" data-item-type="link">Projects</a></li>
+				<li><a href="sub_pages/photography.html" data-item="photography" data-item-type="link">Photography</a></li>
 				<li>
-					<a href="sub_pages/ABtesting.html" class="current">A/B Testing Tool</a>
+					<a href="sub_pages/ABtesting.html" class="current" data-item="ab_testing_tool" data-item-type="link">A/B Testing Tool</a>
 					<span style="color: #118B50; font-weight: bold;font-size: 0.7em; margin-left: 5px;">(Work in
 						Process)</span>
 				</li>
 
-				<li><a href="#about-me">About Me</a></li>
-				<li><a href="#contacts">Contacts</a></li>
+				<li><a href="#about-me" data-item="about_me" data-item-type="link">About Me</a></li>
+				<li><a href="#contacts" data-item="contacts" data-item-type="link">Contacts</a></li>
 			</ul>
 		</nav>
 	</header>
 
 	<!-- Intro Section -->
-	<section id="intro">
+	<section id="intro" data-section="intro" data-view="scroll">
 		<div id="section-full" class="section-description">
 			<p>
 				Hi, my name is Jerry Huang. <br>
@@ -50,7 +50,7 @@
 			</p>
 			<!-- Resume Button -->
 			<div class="resume-button">
-				<a href="resume.pdf" target="_blank" class="button">Resume</a>
+				<a href="resume.pdf" data-item="resume" data-item-type="button" target="_blank" class="button">Resume</a>
 			</div>
 
 		</div>
@@ -64,7 +64,7 @@
 
 	<!-- Content Sections -->
 	<main>
-		<section id="about-me">
+		<section id="about-me" data-section="about_me" data-view="scroll">
 			<h1 class="section-title">About me</h1>
 			<div class="section-description">
 				<p>
@@ -77,7 +77,7 @@
 			</div>
 		</section>
 
-		<section id="projects">
+		<section id="projects" data-section="projects" data-view="scroll">
 			<h1 class="section-title">Projects</h1>
 			<div class="projects-container">
 				<!-- Project 0 -->
@@ -94,7 +94,7 @@
 						and customer details.
 					</p>
 
-					<a href="sub_pages/Tableau_Dashboard.html" class="learn-more">Learn More</a>
+					<a href="sub_pages/Tableau_Dashboard.html" data-item="tableau_dashboard" data-item-type="button" data-position="1" class="learn-more">Learn More</a>
 				</div>
 
 
@@ -111,7 +111,7 @@
 						Simulating an A/B test to evaluate the impact of new UI design on click through rate.
 					</p>
 
-					<a href="sub_pages/exp_project.html" class="learn-more">Learn More</a>
+					<a href="sub_pages/exp_project.html" data-item="ab_testing_project" data-item-type="button" data-position="2" class="learn-more">Learn More</a>
 				</div>
 
 				<!-- Project 1 -->
@@ -128,7 +128,7 @@
 						series dataset.
 					</p>
 
-					<a href="https://github.com/wawei225/TDA-Project/blob/main/TDA_report.pdf" class="learn-more">Learn
+					<a href="https://github.com/wawei225/TDA-Project/blob/main/TDA_report.pdf" data-item="tda_report" data-item-type="button" data-position="3" class="learn-more">Learn
 						More</a>
 				</div>
 				<!-- Project 2 -->
@@ -145,7 +145,7 @@
 						Performed data wrangling and modeled probability of fraud with data mining techniques in R.
 					</p>
 
-					<a href="https://github.com/wawei225/credit_fraud_detection/blob/main/credit_scoring_report.pdf"
+					<a href="https://github.com/wawei225/credit_fraud_detection/blob/main/credit_scoring_report.pdf" data-item="credit_fraud_report" data-item-type="button" data-position="4"
 						class="learn-more">Learn More</a>
 				</div>
 
@@ -162,7 +162,7 @@
 						and economics.
 					</p>
 
-					<a href="DV_cannabis/index.html" class="learn-more">Learn More</a>
+					<a href="DV_cannabis/index.html" data-item="cannabis" data-item-type="button" data-position="5" class="learn-more">Learn More</a>
 				</div>
 
 				<!-- Project 4 -->
@@ -180,22 +180,22 @@
 						influence of weather determinants on total coffee production.
 					</p>
 
-					<a href="https://github.com/wawei225/Coffee_production/blob/master/Coffee%20Final%20report.pdf"
+					<a href="https://github.com/wawei225/Coffee_production/blob/master/Coffee%20Final%20report.pdf" data-item="coffee_report" data-item-type="button" data-position="6"
 						class="learn-more">Learn More</a>
 				</div>
 			</div>
 		</section>
 
-		<section id="contacts">
+		<section id="contacts" data-section="contacts" data-view="scroll">
 			<h1 class="section-title">Contacts</h1>
 			<div class="contact-icons">
-				<a href="mailto:hw.huang0225@gmail.com" class="contact-icon">
+				<a href="mailto:hw.huang0225@gmail.com" data-item="email" data-item-type="icon" class="contact-icon">
 					<i class="fas fa-envelope"></i>
 				</a>
-				<a href="https://www.linkedin.com/in/jerryhuang84/" target="_blank" class="contact-icon">
+				<a href="https://www.linkedin.com/in/jerryhuang84/" data-item="linkedin" data-item-type="icon" target="_blank" class="contact-icon">
 					<i class="fab fa-linkedin"></i>
 				</a>
-				<a href="https://github.com/wawei225" target="_blank" class="contact-icon">
+				<a href="https://github.com/wawei225" data-item="github" data-item-type="icon" target="_blank" class="contact-icon">
 					<i class="fab fa-github"></i>
 				</a>
 			</div>
@@ -204,11 +204,13 @@
 		<!-- Footer -->
 		<footer id="footer">
 			<p>Copyright &#169; 2025 Jerry Huang. All Rights Reserved.</p>
+			<p class="privacy-note">This site records visits to learn what is useful. <a href="privacy.html" data-no-track>Privacy and opt out</a></p>
 		</footer>
 	</main>
 
 	<!-- Link to JavaScript -->
 	<script src="styles/java/script.js"></script>
+    <script src="styles/java/tracker.js" data-endpoint="https://portfolio-tracking-beryl.vercel.app"></script>
 </body>
 
 </html>

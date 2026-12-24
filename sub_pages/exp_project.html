@@ -9,11 +9,11 @@
         src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
     </script>
 </head>
-<body>
+<body data-page="ab_testing_project">
     <!-- Header -->
-    <header class="main-header">
+    <header class="main-header" data-section="nav">
         <div class="logo">
-            <a href="../index.html" class="logo-link">
+            <a href="../index.html" class="logo-link" data-item="home" data-item-type="link">
                 <img src="../styles/images/export.jpeg" alt="Logo Image" class="logo-img">
                 Jerry Huang
             </a>
@@ -23,15 +23,15 @@
         </button>
         <nav class="nav-links">
             <ul>
-                <li><a href="../index.html#projects">Projects</a></li>
-                <li><a href="../sub_pages/photography.html" class="current">Photography</a></li>
+                <li><a href="../index.html#projects" data-item="projects" data-item-type="link">Projects</a></li>
+                <li><a href="../sub_pages/photography.html" class="current" data-item="photography" data-item-type="link">Photography</a></li>
                 <li>
-                    <a href="sub_pages/ABtesting.html" class="current">A/B Testing Tool</a>
+                    <a href="../sub_pages/ABtesting.html" class="current" data-item="ab_testing_tool" data-item-type="link">A/B Testing Tool</a>
                     <span style="color: #118B50; font-weight: bold;font-size: 0.7em; margin-left: 5px;">(Work in Process)</span>
                 </li>                <!--<li><a href="#blogs">Blogs</a></li> -->
                 <!--<li><a href="#blogs">Blogs</a></li> -->
-                <li><a href="../index.html#about-me">About Me</a></li>
-                <li><a href="../index.html#contacts">Contacts</a></li>
+                <li><a href="../index.html#about-me" data-item="about_me" data-item-type="link">About Me</a></li>
+                <li><a href="../index.html#contacts" data-item="contacts" data-item-type="link">Contacts</a></li>
             </ul>
         </nav>
     </header>
@@ -40,14 +40,14 @@
     <main>
         <section id="background">
             <h1 class = "page-title">A/B Testing Project</h1>
-            <div class="tab-buttons">
-                <button class="tab-button active" data-tab="tab1">Background and Data</button>
-                <button class="tab-button" data-tab="tab2">Experiment Design and Sample Size</button>
-                <button class="tab-button" data-tab="tab3">A/B Testing Result</button>
+            <div class="tab-buttons" data-section="tabs">
+                <button class="tab-button active" data-tab="tab1" data-item="background" data-item-type="tab">Background and Data</button>
+                <button class="tab-button" data-tab="tab2" data-item="experiment_design" data-item-type="tab">Experiment Design and Sample Size</button>
+                <button class="tab-button" data-tab="tab3" data-item="result" data-item-type="tab">A/B Testing Result</button>
             </div>
         
 
-            <div class="tab-content active" id="tab1-content"> 
+            <div class="tab-content active" id="tab1-content" data-section="background" data-view="shown"> 
 
                 <h1 class = "section-title-report">Introduction</h1>
                 <p>  
@@ -136,7 +136,7 @@
 
             </div>
 
-            <div class="tab-content" id="tab2-content"> 
+            <div class="tab-content" id="tab2-content" data-section="experiment_design" data-view="shown"> 
 
                 <h1 class = "section-title-report">Experiment Metrics</h1>
 
@@ -168,7 +168,7 @@
 
             </div>
 
-            <div class="tab-content" id="tab3-content"> 
+            <div class="tab-content" id="tab3-content" data-section="result" data-view="shown"> 
 
                 <iframe src="../ab_testing_simulation/AB_Testing.html" width="100%" height="600px"></iframe>
 
@@ -180,6 +180,7 @@
             <!-- Footer -->
         <footer id="footer">
             <p>Copyright &#169; 2025 Jerry Huang. All Rights Reserved.</p>
+            <p class="privacy-note">This site records visits to learn what is useful. <a href="../privacy.html" data-no-track>Privacy and opt out</a></p>
         </footer>
 
 
@@ -187,5 +188,6 @@
 
     <script src="../styles/java/script.js"></script>
 
+    <script src="../styles/java/tracker.js" data-endpoint="https://portfolio-tracking-beryl.vercel.app"></script>
 </body>
 </html>

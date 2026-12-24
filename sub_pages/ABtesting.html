@@ -6,11 +6,11 @@
     <title>AB Testing Calculator - Jerry Huang</title>
     <link rel="stylesheet" href="../styles/css/styles.css">
 </head>
-<body>
+<body data-page="ab_testing_tool">
     <!-- Header -->
-    <header class="main-header">
+    <header class="main-header" data-section="nav">
         <div class="logo">
-            <a href="../index.html" class="logo-link">
+            <a href="../index.html" class="logo-link" data-item="home" data-item-type="link">
                 <img src="../styles/images/export.jpeg" alt="Logo Image" class="logo-img">
                 Jerry Huang
             </a>
@@ -20,15 +20,15 @@
         </button>
         <nav class="nav-links">
             <ul>
-                <li><a href="../index.html#projects">Projects</a></li>
-                <li><a href="../sub_pages/photography.html" class="current">Photography</a></li>
+                <li><a href="../index.html#projects" data-item="projects" data-item-type="link">Projects</a></li>
+                <li><a href="../sub_pages/photography.html" class="current" data-item="photography" data-item-type="link">Photography</a></li>
                 <li>
-                    <a href="sub_pages/ABtesting.html" class="current">A/B Testing Tool</a>
+                    <a href="../sub_pages/ABtesting.html" class="current" data-item="ab_testing_tool" data-item-type="link">A/B Testing Tool</a>
                     <span style="color: #118B50; font-weight: bold;font-size: 0.7em; margin-left: 5px;">(Work in Process)</span>
                 </li>                <!--<li><a href="#blogs">Blogs</a></li> -->
                 <!--<li><a href="#blogs">Blogs</a></li> -->
-                <li><a href="../index.html#about-me">About Me</a></li>
-                <li><a href="../index.html#contacts">Contacts</a></li>
+                <li><a href="../index.html#about-me" data-item="about_me" data-item-type="link">About Me</a></li>
+                <li><a href="../index.html#contacts" data-item="contacts" data-item-type="link">Contacts</a></li>
             </ul>
         </nav>
     </header>
@@ -36,7 +36,7 @@
 
 
     <main>
-        <section id="ab-testing-input">
+        <section id="ab-testing-input" data-section="calculator">
             <div id="section-full" class="section-description">
 
                 <h1 class="page-title">Calculating Sample Size for A/B Testing</h1>
@@ -61,7 +61,7 @@
                 
                 <!-- Resume Button -->
                 <div class="resume-button">
-                    <a onclick="calculateSampleSize()" class="button">Calculate</a>
+                    <a onclick="calculateSampleSize()" data-item="calculate" data-item-type="button" data-submit class="button">Calculate</a>
                 </div>
                 
                 <div id="result"></div>
@@ -70,6 +70,7 @@
             <!-- Footer -->
         <footer id="footer">
             <p>Copyright &#169; 2025 Jerry Huang. All Rights Reserved.</p>
+            <p class="privacy-note">This site records visits to learn what is useful. <a href="../privacy.html" data-no-track>Privacy and opt out</a></p>
         </footer>
     </main>
 
@@ -158,5 +159,6 @@
             }
         }
     </script>
+    <script src="../styles/java/tracker.js" data-endpoint="https://portfolio-tracking-beryl.vercel.app"></script>
 </body>
 </html>
