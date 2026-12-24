@@ -520,6 +520,17 @@ a:active .caption {
     color: #118B50; /* Darker purple on hover */
 }
 
+/* Keep the footer at the bottom of the window when a page is short */
+main:has(> footer) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main > footer {
+    margin-top: auto;
+}
+
 footer {
     padding: 2rem 0;
     text-align: center;
