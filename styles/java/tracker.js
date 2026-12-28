@@ -16,10 +16,11 @@
   const endpoint = document.currentScript.dataset.endpoint.replace(/\/$/, '');
   const page = document.body.dataset.page; // a page without a name is not tracked, but can still offer opting out
 
-  const ENGAGE_SECONDS = [10, 30, 60, 180];
+  const ENGAGE_SECONDS = [3, 10, 30, 60, 180];
   const SESSION_GAP_MS = 30 * 60 * 1000;
   const SECTION_DWELL_MS = 1000;
   const FLUSH_MS = 500;
+  const SCROLL_PIXELS = 100; // less can be an accident
 
   // Storage can be blocked. Tracking then falls back to counting only.
   const store = {
@@ -44,6 +45,8 @@
   let waiting = []; // events recorded before the mode is known
   let queue = [];
   let flushTimer = 0;
+  let entry = {};
+  let pageLoadId = '';
 
   window.JHTrack = {
     optOut() { ['visitor', 'session', 'seq', 'last', 'mode'].forEach(store.remove); optedOut = store.set('optout', '1'); waiting = []; queue = []; return optedOut; },
@@ -90,6 +93,8 @@
         touch_points: navigator.maxTouchPoints,
         webdriver: navigator.webdriver === true,
         is_owner: store.get('owner') === '1',
+        entry, // how this page was reached, for the notification
+        page_load_id: pageLoadId, // only prevents a second notification, never stored with the events
       },
       events: queue.splice(0, 50),
     });
@@ -174,6 +179,56 @@
     }
   }
 
+  // interact_page: the first thing a person does on the page. Any real use of the page counts, so nothing
+  // has to be listed when the site changes. Not counted: loading, waiting, moving the mouse, small scrolls,
+  // switching or closing tabs, and the privacy link. Only the kind is recorded, never which key.
+
+  let interacted = false;
+  let lastInput = -Infinity;
+  let scrollFrom = 0;
+  let mouseOverFrame = false;
+
+  function interact(type) {
+    if (interacted) return;
+    interacted = true;
+    track('interact_page', { properties: { type } });
+  }
+
+  function watchInteraction() {
+    const on = (name, handler) => document.addEventListener(name, (event) => { if (event.isTrusted) handler(event); }, { capture: true, passive: true });
+    const input = () => { lastInput = performance.now(); };
+
+    on('wheel', input);
+    on('touchmove', (event) => { input(); if (event.touches.length > 1) interact('touch'); });
+    on('mousedown', () => { scrollFrom = scrollY; input(); }); // also starts dragging the scroll bar
+    on('mousemove', (event) => { if (event.buttons) input(); });
+    window.addEventListener('scroll', () => {
+      // The page also scrolls by itself, for example to an anchor. Only scrolling right after input counts.
+      const byHand = performance.now() - lastInput < 1500;
+      if (!byHand) scrollFrom = scrollY;
+      else if (Math.abs(scrollY - scrollFrom) >= SCROLL_PIXELS) interact('scroll');
+    }, { passive: true });
+
+    on('click', (event) => {
+      if (event.target.closest?.('[data-no-track]')) return;
+      if (event.pointerType === 'touch') interact('touch');
+      else interact(event.detail === 0 ? 'key' : 'click'); // Enter on a link arrives as a click without a pointer
+    });
+    on('contextmenu', () => interact('click'));
+    on('keydown', (event) => {
+      input();
+      const shortcut = event.ctrlKey || event.metaKey || event.altKey || /^(F\d+|Control|Meta|Alt|Shift|Escape|Unidentified)$/.test(event.key);
+      if (!shortcut) interact('key');
+    });
+    on('copy', () => interact('key'));
+
+    // What happens inside an embedded chart is hidden. A click into it only shows as the page losing focus.
+    on('mouseover', (event) => { mouseOverFrame = event.target.tagName === 'IFRAME'; });
+    window.addEventListener('blur', () => {
+      setTimeout(() => { if (mouseOverFrame && visible() && document.activeElement?.tagName === 'IFRAME') interact('click'); });
+    });
+  }
+
   // click_item and submit_form
 
   function destination(element) {
@@ -220,13 +275,21 @@
     const slides = window.swiperV;
     if (page === 'cannabis' && slides) viewSection(`slide_${String(slides.activeIndex + 1).padStart(2, '0')}`);
   }
+  function onSlideChange() {
+    viewSlide();
+    if (performance.now() - lastInput < 1500) interact('scroll'); // the slides replace scrolling on that page
+  }
 
   function startPage() {
     seen = new Set();
     activeMs = 0;
     reached = 0;
     lastTick = performance.now();
-    track('view_page', { properties: source() });
+    interacted = false;
+    scrollFrom = scrollY;
+    entry = source();
+    pageLoadId = uuid();
+    track('view_page', { properties: entry });
     checkShown();
     viewSlide();
     scrollSections.forEach((element) => { observer.unobserve(element); observer.observe(element); });
@@ -235,9 +298,10 @@
   function start() {
     startPage();
     setInterval(tick, 1000);
+    watchInteraction();
     document.addEventListener('click', onClick, true);
     document.addEventListener('auxclick', onClick, true);
-    window.swiperV?.on('slideChange', viewSlide);
+    window.swiperV?.on('slideChange', onSlideChange);
     document.addEventListener('visibilitychange', () => {
       tick();
       onScreen.forEach(updateDwell);
