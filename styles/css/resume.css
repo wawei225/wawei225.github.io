@@ -1,0 +1,37 @@
+.resume { width: 100%; max-width: 900px; margin: 0 auto; padding: 84px 20px 32px; box-sizing: border-box; }
+.resume-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.resume-bar h1 { margin: 0 auto 0 0; font-size: 1.5rem; font-weight: 500; color: #333; }
+.resume-bar a, .resume-bar button {
+    box-sizing: border-box; min-height: 44px; padding: 10px 18px; font: inherit; font-size: 0.95rem; line-height: 22px;
+    color: #333; background: none; text-decoration: none; border: 1px solid #333; border-radius: 5px; cursor: pointer;
+}
+.resume-bar a { color: #FBF6E9; background: #1F4529; border-color: #1F4529; }
+@media (hover: hover) { .resume-bar a:hover, .resume-bar button:hover { color: #FBF6E9; background: #47663B; border-color: #47663B; } }
+.resume-bar [hidden] { display: none; }
+
+/* The view keeps the shape of the page while it loads, so nothing jumps. */
+.resume-view { position: relative; overflow: auto hidden; aspect-ratio: 596 / 842; background: #fff; box-shadow: 0 1px 6px rgba(0, 0, 0, 0.2); }
+.resume-view.ready { aspect-ratio: auto; }
+.resume-status { margin: 0; padding: 40px 24px; text-align: center; color: #333; }
+.resume-status a { color: #0c6b37; }
+
+.resume-crop { position: relative; overflow: hidden; }
+.resume-page { position: absolute; }
+.resume-page canvas { display: block; width: 100%; height: 100%; }
+.resume-page > a { position: absolute; z-index: 2; }
+
+/* Invisible text on top of the picture, so it can be selected, searched and read aloud. From pdf.js. */
+.resume-text { position: absolute; inset: 0; overflow: clip; line-height: 1; text-align: initial; transform-origin: 0 0; -webkit-text-size-adjust: none; text-size-adjust: none; forced-color-adjust: none; }
+.resume-text :is(span, br) { position: absolute; color: transparent; white-space: pre; cursor: text; transform-origin: 0 0; }
+.resume-text .markedContent { display: contents; }
+.resume-text { --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size, 1)); }
+.resume-text > :not(.markedContent), .resume-text .markedContent span:not(.markedContent) {
+    --font-height: 0; --scale-x: 1; --rotate: 0deg;
+    font-size: calc(var(--text-scale-factor) * var(--font-height));
+    transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(calc(1 / var(--min-font-size, 1)));
+}
+
+@media (max-width: 700px) {
+    .resume { padding: 76px 0 24px; }
+    .resume-bar { padding: 0 14px; }
+}

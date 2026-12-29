@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume - Jerry Huang</title>
+    <link rel="stylesheet" href="styles/css/styles.css">
+    <link rel="stylesheet" href="styles/css/resume.css">
+</head>
+<body data-page="resume">
+    <!-- Header -->
+    <header class="main-header" data-section="nav">
+        <div class="logo">
+            <a href="index.html" class="logo-link" data-item="home" data-item-type="link">
+                <img src="styles/images/export.jpeg" alt="Logo Image" class="logo-img">
+                Jerry Huang
+            </a>
+        </div>
+        <button class="menu-toggle" aria-label="Toggle Navigation">
+            ☰
+        </button>
+        <nav class="nav-links">
+            <ul>
+                <li><a href="index.html#projects" data-item="projects" data-item-type="link">Projects</a></li>
+                <li><a href="sub_pages/photography.html" data-item="photography" data-item-type="link">Photography</a></li>
+                <li>
+                    <a href="sub_pages/ABtesting.html" class="current" data-item="ab_testing_tool" data-item-type="link">A/B Testing Tool</a>
+                    <span style="color: #118B50; font-weight: bold;font-size: 0.7em; margin-left: 5px;">(Work in Process)</span>
+                </li>
+                <li><a href="index.html#about-me" data-item="about_me" data-item-type="link">About Me</a></li>
+                <li><a href="index.html#contacts" data-item="contacts" data-item-type="link">Contacts</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="resume" data-section="document">
+            <div class="resume-bar">
+                <h1>Resume</h1>
+                <button type="button" id="zoom" data-item="zoom" data-item-type="button" hidden>Zoom in</button>
+                <a href="resume.pdf" download="JerryHuang_Resume.pdf" data-item="download" data-item-type="button">Download</a>
+            </div>
+            <!-- The script draws resume.pdf here. To change the resume, only replace that file. -->
+            <div class="resume-view" id="view">
+                <p class="resume-status" id="status">Loading. You can also <a href="resume.pdf" data-item="open_file" data-item-type="link">open the PDF</a>.</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer id="footer">
+            <p>Copyright &#169; 2027 Jerry Huang. All Rights Reserved.</p>
+            <p class="privacy-note">This site records visits to learn what is useful. <a href="privacy.html" data-no-track>Privacy and opt out</a></p>
+        </footer>
+    </main>
+
+    <script src="styles/java/script.js"></script>
+    <script src="styles/java/tracker.js" data-endpoint="https://portfolio-tracking-beryl.vercel.app"></script>
+    <script type="module" src="styles/java/resume.js"></script>
+</body>
+</html>
