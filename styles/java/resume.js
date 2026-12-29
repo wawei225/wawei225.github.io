@@ -50,7 +50,8 @@ async function addPage(pdf, number) {
     if (!url) continue;
     const link = document.createElement('a');
     const own = new URL(url).host === location.host;
-    link.href = own ? 'index.html' : url; // the address in the file carries a code that is only meant for the PDF
+    // Its own code tells a click here apart from a click in the PDF file, which carries ref=resume.
+    link.href = own ? 'index.html?ref=resume_page' : url;
     if (url.startsWith('mailto:')) Object.assign(link.dataset, { item: 'email', itemType: 'link' });
     link.setAttribute('aria-label', own ? 'Portfolio home page' : url.replace(/^mailto:/, 'Email '));
     const [x1, y1, x2, y2] = rect;
